@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  portfolio:
+    container_name: portfolio-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      UPDATE_STATUS_USERNAME: ${UPDATE_STATUS_USERNAME}
+      UPDATE_STATUS_PASSWORD: ${UPDATE_STATUS_PASSWORD}
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - portfolio_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  portfolio_data:
